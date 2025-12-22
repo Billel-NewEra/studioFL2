@@ -1,0 +1,262 @@
+---
+const { t } = Astro.props;
+---
+
+<section id="clients" class="sec">
+  <div class="container">
+    <div class="grid">
+      <!-- ===== LEFT ===== -->
+      <div class="left">
+        <h2 class="h2" data-reveal style="--d:0ms">
+          {t.clients.title}
+        </h2>
+
+        <p class="p" data-reveal style="--d:100ms">
+          {t.clients.subtitle}
+        </p>
+
+        <ul class="bullets" data-reveal style="--d:180ms">
+          {t.clients.bullets.map((b) => (
+            <li class="li">
+              <span class="tick" aria-hidden="true"></span>
+              <span class="txt">{b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- ===== RIGHT ===== -->
+      <div class="right" aria-hidden="true">
+        <div class="logoGrid" data-reveal style="--d:140ms">
+          {Array.from({ length: 8 }).map(() => (
+            <div class="logoPh">
+              <div class="l1"></div>
+              <div class="l2"></div>
+            </div>
+          ))}
+        </div>
+
+        <p class="note" data-reveal style="--d:260ms">
+          Références clients — logos remplaçables sans impact sur la mise en page.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="veil" aria-hidden="true"></div>
+</section>
+
+<style>
+/* =========================
+   SECTION
+========================= */
+.sec {
+  position: relative;
+  z-index: 1;
+  padding: 74px 0;
+}
+
+/* voile rouge industriel très subtil */
+.veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      900px 520px at 15% 30%,
+      rgba(150, 20, 20, 0.06),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 520px at 85% 70%,
+      rgba(150, 20, 20, 0.05),
+      transparent 60%
+    );
+  opacity: .9;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+/* =========================
+   LEFT
+========================= */
+.h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.6px;
+  color: #16161a;
+}
+
+.p {
+  margin: 12px 0 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(29,29,31,0.7);
+  max-width: 70ch;
+}
+
+/* =========================
+   BULLETS
+========================= */
+.bullets {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+  align-items: center;
+
+  padding: 10px 12px;
+  border-radius: 16px;
+
+  background: rgba(255,255,255,0.78);
+  border: 1px solid rgba(150,20,20,0.18);
+}
+
+.tick {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background:
+    radial-gradient(
+      8px 8px at 30% 30%,
+      rgba(255,255,255,0.6),
+      transparent 60%
+    ),
+    linear-gradient(
+      135deg,
+      rgb(150, 20, 20),
+      rgb(185, 30, 30)
+    );
+  box-shadow: 0 12px 28px rgba(150,20,20,0.30);
+  position: relative;
+}
+
+.tick::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid rgba(255,255,255,0.95);
+  border-bottom: 2px solid rgba(255,255,255,0.95);
+  transform: rotate(-45deg);
+  top: 6px;
+  left: 5px;
+}
+
+.txt {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: rgba(29,29,31,0.82);
+}
+
+/* =========================
+   RIGHT / LOGOS
+========================= */
+.logoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 16px;
+
+  border-radius: 22px;
+  background: rgba(255,255,255,0.78);
+  border: 1px solid rgba(150,20,20,0.18);
+
+  box-shadow: 0 22px 55px rgba(0,0,0,0.08);
+}
+
+.logoPh {
+  height: 56px;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.80),
+    rgba(255,255,255,0.64)
+  );
+
+  border: 1px solid rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+/* shimmer discret, non marketing */
+.logoPh::before {
+  content: "";
+  position: absolute;
+  inset: -40% -40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(150,20,20,0.10),
+    transparent
+  );
+  transform: rotate(10deg);
+  animation: shimmer 3.2s infinite;
+  opacity: .5;
+}
+
+.l1,
+.l2 {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(29,29,31,0.12);
+}
+
+.l1 { top: 18px; }
+.l2 { top: 32px; width: 60%; }
+
+.note {
+  margin: 12px 0 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: rgba(29,29,31,0.6);
+}
+
+/* =========================
+   ANIMATION
+========================= */
+@keyframes shimmer {
+  0% { transform: translateX(-30%) rotate(10deg); }
+  100% { transform: translateX(30%) rotate(10deg); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .logoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>

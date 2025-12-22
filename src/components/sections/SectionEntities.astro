@@ -1,0 +1,195 @@
+---
+const { t } = Astro.props;
+---
+
+<section id="entities" class="sec">
+  <div class="container">
+    <!-- ===== HEAD ===== -->
+    <div class="head">
+      <h2 class="h2" data-reveal style="--d:0ms">
+        {t.entities.title}
+      </h2>
+      <p class="p" data-reveal style="--d:100ms">
+        {t.entities.subtitle}
+      </p>
+    </div>
+
+    <!-- ===== GRID ===== -->
+    <div class="grid">
+      {t.entities.cards.map((c, i) => (
+        <article class="card" data-reveal style={`--d:${140 + i * 90}ms`}>
+          <div class="top">
+            <div class="tag">{c.tag}</div>
+            <div class="dot" aria-hidden="true"></div>
+          </div>
+
+          <h3 class="h3">{c.title}</h3>
+          <p class="desc">{c.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+/* =========================
+   SECTION
+========================= */
+.sec {
+  position: relative;
+  z-index: 1;
+  padding: 72px 0;
+}
+
+.container {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+}
+
+/* =========================
+   HEAD
+========================= */
+.head {
+  max-width: 78ch;
+}
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.6px;
+  color: #16161a;
+}
+
+.p {
+  margin: 12px 0 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(29,29,31,0.7);
+}
+
+/* =========================
+   GRID
+========================= */
+.grid {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  position: relative;
+  padding: 16px 14px 18px;
+  min-height: 220px;
+  border-radius: 20px;
+
+  background:
+    radial-gradient(
+      600px 260px at 30% 20%,
+      rgba(150, 20, 20, 0.08),
+      transparent 60%
+    ),
+    rgba(255,255,255,0.78);
+
+  border: 1px solid rgba(150, 20, 20, 0.22);
+
+  box-shadow:
+    0 18px 50px rgba(0,0,0,0.07),
+    0 0 0 1px rgba(150,20,20,0.05);
+
+  overflow: hidden;
+
+  transition:
+    transform 200ms cubic-bezier(.2,.8,.2,1),
+    box-shadow 200ms ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 74px rgba(0,0,0,0.12);
+}
+
+/* =========================
+   CARD TOP
+========================= */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tag {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .25px;
+
+  color: rgba(29,29,31,0.65);
+
+  padding: 8px 10px;
+  border-radius: 999px;
+
+  background: rgba(150, 20, 20, 0.06);
+  border: 1px solid rgba(150, 20, 20, 0.22);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    135deg,
+    rgb(150, 20, 20),
+    rgb(185, 30, 30)
+  );
+
+  box-shadow: 0 10px 22px rgba(150,20,20,0.38);
+}
+
+/* =========================
+   CARD CONTENT
+========================= */
+.h3 {
+  margin: 14px 0 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  color: rgba(29,29,31,0.92);
+}
+
+.desc {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(29,29,31,0.72);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .sec {
+    padding: 58px 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

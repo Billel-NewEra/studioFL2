@@ -1,0 +1,330 @@
+---
+const { t, lang } = Astro.props;
+---
+
+<section id="top" class="hero">
+  <div class="wrap">
+    <!-- ===== LEFT ===== -->
+    <div class="left">
+      <div class="eyebrow" data-reveal style="--d:0ms">
+        {t.hero.eyebrow}
+      </div>
+
+      <h1 class="title" data-reveal style="--d:80ms">
+        {t.hero.title}
+      </h1>
+
+      <p class="subtitle" data-reveal style="--d:140ms">
+        {t.hero.subtitle}
+      </p>
+
+      <div class="ctaRow" data-reveal style="--d:220ms">
+        <a class="btn primary" href={`/${lang}/#contact`}>
+          {t.hero.ctaPrimary}
+        </a>
+        <a class="btn ghost" href={`/${lang}/#services`}>
+          {t.hero.ctaSecondary}
+        </a>
+      </div>
+
+      <div class="badges" data-reveal style="--d:320ms">
+        {t.hero.badges.map((b) => <span class="badge">{b}</span>)}
+      </div>
+    </div>
+
+    <!-- ===== RIGHT ===== -->
+    <div class="right" aria-hidden="true">
+      <div class="card" data-reveal style="--d:120ms">
+        <div class="shine"></div>
+
+        <div class="cap">Studio FL</div>
+        <div class="big">Flexo-ready</div>
+        <div class="mini">Workflow · contrôle · délai</div>
+
+        <div class="grid">
+          <div class="g">
+            <div class="k">Régularité</div>
+            <div class="v">Production stable</div>
+          </div>
+          <div class="g">
+            <div class="k">Qualité</div>
+            <div class="v">Contrôle & conformité</div>
+          </div>
+          <div class="g">
+            <div class="k">Vitesse</div>
+            <div class="v">Réponse rapide</div>
+          </div>
+          <div class="g">
+            <div class="k">Finition</div>
+            <div class="v">Découpe & dorure</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade"></div>
+</section>
+
+<style>
+/* =========================
+   HERO LAYOUT
+========================= */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 84px 0 36px;
+}
+
+.wrap {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 34px;
+  align-items: center;
+}
+
+/* =========================
+   LEFT
+========================= */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .3px;
+
+  color: rgba(29,29,31,0.65);
+
+  padding: 10px 14px;
+  border-radius: 999px;
+
+  /* 🔴 ROUGE INDUSTRIEL CARMIN */
+  background: rgba(150, 20, 20, 0.06);
+  border: 1px solid rgba(150, 20, 20, 0.22);
+}
+
+.title {
+  margin: 16px 0 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(38px, 4.2vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.7px;
+  color: #17171a;
+}
+
+.subtitle {
+  margin: 14px 0 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(29,29,31,0.72);
+  max-width: 56ch;
+}
+
+/* =========================
+   CTA
+========================= */
+.ctaRow {
+  margin-top: 22px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 14px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+
+  transition:
+    transform 160ms cubic-bezier(.2,.8,.2,1),
+    box-shadow 160ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* 🔴 BOUTON PRINCIPAL — ROUGE INDUSTRIEL */
+.primary {
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    rgb(150, 20, 20),
+    rgb(185, 30, 30)
+  );
+  box-shadow: 0 18px 42px rgba(150,20,20,0.38);
+}
+
+/* bouton secondaire neutre */
+.ghost {
+  color: rgba(29,29,31,0.88);
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 14px 34px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   BADGES
+========================= */
+.badges {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(29,29,31,0.7);
+
+  padding: 9px 12px;
+  border-radius: 999px;
+
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* =========================
+   RIGHT CARD
+========================= */
+.right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card {
+  position: relative;
+  width: min(520px, 100%);
+  padding: 18px;
+  border-radius: 24px;
+
+  background:
+    radial-gradient(
+      900px 420px at 28% 16%,
+      rgba(150, 20, 20, 0.14),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.94),
+      rgba(255,255,255,0.80)
+    );
+
+  border: 1px solid rgba(150, 20, 20, 0.28);
+
+  box-shadow:
+    0 34px 78px rgba(0,0,0,0.14),
+    0 0 0 1px rgba(150,20,20,0.08);
+
+  overflow: hidden;
+}
+
+.shine {
+  position: absolute;
+  inset: -120px -100px auto auto;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(255,255,255,0.65), transparent 60%);
+  transform: rotate(18deg);
+  opacity: .55;
+}
+
+.cap {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .35px;
+  color: rgba(29,29,31,0.6);
+}
+
+.big {
+  margin-top: 10px;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(30px, 3.4vw, 40px);
+  letter-spacing: -0.5px;
+  color: #16161a;
+}
+
+.mini {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: rgba(29,29,31,0.7);
+}
+
+.grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.g {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.k {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(29,29,31,0.6);
+}
+
+.v {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(29,29,31,0.85);
+}
+
+/* =========================
+   FADE
+========================= */
+.fade {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 90px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255,255,255,0.65),
+    rgba(255,255,255,0.95)
+  );
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 980px) {
+  .wrap {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .right {
+    justify-content: flex-start;
+  }
+  .hero {
+    padding-top: 62px;
+  }
+}
+</style>
