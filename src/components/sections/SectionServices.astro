@@ -37,13 +37,11 @@ const { t } = Astro.props;
       ))}
     </div>
   </div>
-
-  <div class="veil" aria-hidden="true"></div>
 </section>
 
 <style>
 /* =========================
-   SECTION
+   SECTION — CLEAN (NO BG)
 ========================= */
 .sec {
   position: relative;
@@ -51,29 +49,7 @@ const { t } = Astro.props;
   padding: 76px 0;
 }
 
-/* fond subtil rouge industriel */
-.veil {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      900px 520px at 20% 30%,
-      rgba(150, 20, 20, 0.08),
-      transparent 60%
-    ),
-    radial-gradient(
-      900px 520px at 80% 70%,
-      rgba(150, 20, 20, 0.06),
-      transparent 60%
-    );
-  opacity: .9;
-}
-
 .container {
-  position: relative;
-  z-index: 1;
   width: min(1180px, calc(100% - 28px));
   margin: 0 auto;
 }
@@ -100,7 +76,8 @@ const { t } = Astro.props;
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.75;
-  color: rgba(29,29,31,0.7);
+  font-weight: 500;
+  color: rgba(29,29,31,0.82);
 }
 
 /* =========================
@@ -113,17 +90,12 @@ const { t } = Astro.props;
   gap: 14px;
 }
 
+/* 🔥 GROUP = MATIÈRE SANS FOND */
 .group {
   padding: 18px 16px 16px;
   border-radius: 22px;
 
-  background:
-    radial-gradient(
-      600px 280px at 30% 20%,
-      rgba(150, 20, 20, 0.08),
-      transparent 60%
-    ),
-    rgba(255,255,255,0.78);
+  background: transparent;
 
   border: 1px solid rgba(150, 20, 20, 0.22);
 
@@ -145,7 +117,7 @@ const { t } = Astro.props;
   font-weight: 600;
   font-size: 17px;
   letter-spacing: -0.3px;
-  color: rgba(29,29,31,0.92);
+  color: rgba(29,29,31,0.94);
 }
 
 /* =========================
@@ -200,15 +172,16 @@ const { t } = Astro.props;
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 14px;
-  color: rgba(29,29,31,0.88);
+  color: rgba(29,29,31,0.92);
 }
 
 .itDesc {
   margin-top: 6px;
   font-family: var(--font-body);
   font-size: 13.5px;
-  line-height: 1.6;
-  color: rgba(29,29,31,0.72);
+  line-height: 1.65;
+  font-weight: 500;
+  color: rgba(29,29,31,0.84);
 }
 
 /* =========================

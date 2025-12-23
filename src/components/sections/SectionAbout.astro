@@ -31,7 +31,7 @@ const { t } = Astro.props;
             data-reveal
             style={`--d:${160 + i * 90}ms`}
           >
-            <h3 class="h3">{b.title}</h3>
+            <h3 class="h3 accent">{b.title}</h3>
             <p class="desc">{b.desc}</p>
           </article>
         ))}
@@ -80,7 +80,8 @@ const { t } = Astro.props;
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.75;
-  color: rgba(29,29,31,0.7);
+  font-weight: 500;
+  color: rgba(29,29,31,0.82);
   max-width: 70ch;
 }
 
@@ -98,13 +99,11 @@ const { t } = Astro.props;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 12px;
-
   padding: 10px 14px;
   border-radius: 999px;
 
-  color: rgba(29,29,31,0.7);
+  color: rgba(29,29,31,0.78);
   background: rgba(255,255,255,0.72);
-
   border: 1px solid rgba(150,20,20,0.16);
   box-shadow: 0 8px 18px rgba(0,0,0,0.05);
 }
@@ -120,8 +119,7 @@ const { t } = Astro.props;
 .card {
   padding: 16px;
   border-radius: 22px;
-
-  background: rgba(255,255,255,0.74);
+  background: rgba(255,255,255,0.78);
   border: 1px solid rgba(150,20,20,0.14);
 
   box-shadow:
@@ -129,21 +127,49 @@ const { t } = Astro.props;
     0 0 0 1px rgba(150,20,20,0.04);
 }
 
+/* =========================
+   🔥 TITRE ACCENTUÉ SEULEMENT
+========================= */
 .h3 {
   margin: 0;
   font-family: var(--font-title);
   font-weight: 600;
   font-size: 16px;
   letter-spacing: -0.3px;
-  color: rgba(29,29,31,0.9);
+  color: rgba(29,29,31,0.94);
+  position: relative;
+  display: inline-block;
 }
 
+/* soulignement industriel */
+.h3.accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 12%;
+  bottom: -6px;
+  height: 6px;
+  border-radius: 6px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(150,20,20,0.55),
+    rgba(150,20,20,0.15)
+  );
+
+  z-index: -1;
+}
+
+/* =========================
+   TEXTE
+========================= */
 .desc {
-  margin: 8px 0 0;
+  margin: 14px 0 0;
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.65;
-  color: rgba(29,29,31,0.72);
+  font-weight: 500;
+  color: rgba(29,29,31,0.84);
 }
 
 /* =========================

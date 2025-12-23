@@ -26,20 +26,18 @@ const { t, lang } = Astro.props;
     </div>
 
     <div class="bottom">
-      <div>{t.footer.bottom}</div>
+      <div class="copy">{t.footer.bottom}</div>
       <div class="links">
         <a href={`/${lang}/#top`}>↑ Haut</a>
         <a href={`/${lang}/#contact`}>Contact</a>
       </div>
     </div>
   </div>
-
-  <div class="veil" aria-hidden="true"></div>
 </footer>
 
 <style>
 /* =========================
-   FOOTER
+   FOOTER (NO BG, NO VEIL)
 ========================= */
 .ft {
   position: relative;
@@ -47,36 +45,21 @@ const { t, lang } = Astro.props;
   padding: 38px 0 46px;
 }
 
-/* voile rouge carmin discret */
-.veil {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      900px 420px at 20% 20%,
-      rgba(150, 20, 20, 0.06),
-      transparent 60%
-    ),
-    radial-gradient(
-      900px 420px at 80% 80%,
-      rgba(150, 20, 20, 0.05),
-      transparent 60%
-    );
-  opacity: .9;
-}
-
+/* =========================
+   CONTAINER (INTERNAL MATTER)
+========================= */
 .container {
-  position: relative;
-  z-index: 1;
   width: min(1180px, calc(100% - 28px));
   margin: 0 auto;
-  padding: 20px;
+  padding: 22px;
   border-radius: 26px;
 
-  background: rgba(255,255,255,0.78);
+  background: rgba(255,255,255,0.80);
   border: 1px solid rgba(150,20,20,0.16);
-  box-shadow: 0 28px 70px rgba(0,0,0,0.08);
+
+  box-shadow:
+    0 28px 70px rgba(0,0,0,0.08),
+    0 0 0 1px rgba(150,20,20,0.04);
 }
 
 /* =========================
@@ -125,14 +108,16 @@ const { t, lang } = Astro.props;
   font-weight: 600;
   font-size: 17px;
   line-height: 1.1;
-  color: rgba(29,29,31,0.9);
+  color: rgba(29,29,31,0.92);
 }
 
+/* 🔥 tagline plus lisible */
 .tag {
   margin-top: 3px;
   font-family: var(--font-body);
   font-size: 13px;
-  color: rgba(29,29,31,0.6);
+  font-weight: 500;
+  color: rgba(29,29,31,0.72);
 }
 
 /* =========================
@@ -148,7 +133,7 @@ const { t, lang } = Astro.props;
   padding: 14px;
   border-radius: 20px;
 
-  background: rgba(255,255,255,0.70);
+  background: rgba(255,255,255,0.72);
   border: 1px solid rgba(150,20,20,0.12);
 }
 
@@ -157,9 +142,10 @@ const { t, lang } = Astro.props;
   font-weight: 600;
   font-size: 14px;
   letter-spacing: -0.2px;
-  color: rgba(29,29,31,0.88);
+  color: rgba(29,29,31,0.9);
 }
 
+/* 🔥 items plus présents */
 ul {
   margin: 10px 0 0;
   padding-left: 18px;
@@ -167,7 +153,8 @@ ul {
   font-family: var(--font-body);
   font-size: 13.5px;
   line-height: 1.7;
-  color: rgba(29,29,31,0.7);
+  font-weight: 500;
+  color: rgba(29,29,31,0.82);
 }
 
 li {
@@ -186,10 +173,13 @@ li {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+}
 
+.copy {
   font-family: var(--font-body);
   font-size: 13px;
-  color: rgba(29,29,31,0.6);
+  font-weight: 500;
+  color: rgba(29,29,31,0.72);
 }
 
 .links {
@@ -201,11 +191,11 @@ li {
   font-family: var(--font-body);
   font-weight: 600;
   text-decoration: none;
-  color: rgba(29,29,31,0.72);
+  color: rgba(29,29,31,0.78);
 }
 
 .links a:hover {
-  color: rgba(29,29,31,0.92);
+  color: rgba(29,29,31,0.95);
 }
 
 /* =========================

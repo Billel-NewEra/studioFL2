@@ -19,6 +19,7 @@ const { t } = Astro.props;
       {t.methods.steps.map((s, i) => (
         <li class="step" data-reveal style={`--d:${150 + i * 90}ms`}>
           <div class="num">{String(i + 1).padStart(2, "0")}</div>
+
           <div class="body">
             <div class="stTitle">{s.title}</div>
             <div class="stDesc">{s.desc}</div>
@@ -27,8 +28,6 @@ const { t } = Astro.props;
       ))}
     </ol>
   </div>
-
-  <div class="veil" aria-hidden="true"></div>
 </section>
 
 <style>
@@ -41,28 +40,7 @@ const { t } = Astro.props;
   padding: 74px 0;
 }
 
-/* voile rouge industriel subtil */
-.veil {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      900px 520px at 20% 25%,
-      rgba(150, 20, 20, 0.07),
-      transparent 60%
-    ),
-    radial-gradient(
-      900px 520px at 80% 70%,
-      rgba(150, 20, 20, 0.05),
-      transparent 60%
-    );
-  opacity: .9;
-}
-
 .container {
-  position: relative;
-  z-index: 1;
   width: min(1180px, calc(100% - 28px));
   margin: 0 auto;
 }
@@ -89,7 +67,8 @@ const { t } = Astro.props;
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.75;
-  color: rgba(29,29,31,0.7);
+  font-weight: 500;
+  color: rgba(29,29,31,0.82);
 }
 
 /* =========================
@@ -106,28 +85,23 @@ const { t } = Astro.props;
 }
 
 .step {
+  position: relative;
   display: grid;
   grid-template-columns: 56px 1fr;
   gap: 14px;
   align-items: start;
 
-  padding: 16px;
+  padding: 18px 18px 18px 16px;
   border-radius: 22px;
 
-  background:
-    radial-gradient(
-      520px 260px at 30% 20%,
-      rgba(150, 20, 20, 0.08),
-      transparent 60%
-    ),
-    rgba(255,255,255,0.78);
-
-  border: 1px solid rgba(150, 20, 20, 0.22);
+  background: rgba(255,255,255,0.78);
+  border: 1px solid rgba(150, 20, 20, 0.18);
 
   box-shadow:
     0 22px 55px rgba(0,0,0,0.08),
-    0 0 0 1px rgba(150,20,20,0.05);
+    0 0 0 1px rgba(150,20,20,0.04);
 
+  overflow: hidden;
   transition: transform 160ms cubic-bezier(.2,.8,.2,1);
 }
 
@@ -136,7 +110,7 @@ const { t } = Astro.props;
 }
 
 /* =========================
-   NUMBER
+   NUMBER — ROUGE PLUS FRANC
 ========================= */
 .num {
   width: 56px;
@@ -150,34 +124,78 @@ const { t } = Astro.props;
   font-weight: 600;
   font-size: 16px;
   letter-spacing: -0.3px;
-  color: #fff;
 
+  /* chiffre */
+  color: #8f1d1d; /* rouge profond, net */
+
+  /* fond clair neutre (pas rosé) */
   background: linear-gradient(
     135deg,
-    rgb(150, 20, 20),
-    rgb(185, 30, 30)
+    #f7f4f4,
+    #eee9e9
   );
 
-  box-shadow: 0 18px 40px rgba(150,20,20,0.35);
+  /* contour rouge sérieux */
+  border: 1px solid rgba(143, 29, 29, 0.35);
+
+  /* ombre neutre */
+  box-shadow: 0 10px 26px rgba(0,0,0,0.08);
 }
 
 /* =========================
-   STEP CONTENT
+   BODY
+========================= */
+.body {
+  position: relative;
+}
+
+/* =========================
+   TITLE + HALO PLUS CLAIR
 ========================= */
 .stTitle {
+  position: relative;
+  z-index: 1;
+
   font-family: var(--font-title);
   font-weight: 600;
   font-size: 16px;
   letter-spacing: -0.3px;
-  color: rgba(29,29,31,0.9);
+  color: rgba(29,29,31,0.94);
 }
 
+/* halo diffus, plus léger */
+.stTitle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+
+  left: -45%;
+  top: -120%;
+  width: 190%;
+  height: 260%;
+
+  background: radial-gradient(
+    ellipse at left center,
+    rgba(150, 20, 20, 0.12),
+    rgba(150, 20, 20, 0.07) 35%,
+    rgba(150, 20, 20, 0.03) 55%,
+    transparent 70%
+  );
+
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+/* =========================
+   DESC
+========================= */
 .stDesc {
   margin-top: 8px;
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.65;
-  color: rgba(29,29,31,0.72);
+  font-weight: 500;
+  color: rgba(29,29,31,0.84);
 }
 
 /* =========================

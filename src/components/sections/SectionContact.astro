@@ -84,13 +84,11 @@ const { t } = Astro.props;
       </div>
     </div>
   </div>
-
-  <div class="veil" aria-hidden="true"></div>
 </section>
 
 <style>
 /* =========================
-   SECTION
+   SECTION (NO BG)
 ========================= */
 .sec {
   position: relative;
@@ -98,28 +96,7 @@ const { t } = Astro.props;
   padding: 84px 0 96px;
 }
 
-/* voile rouge carmin très discret */
-.veil {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      900px 520px at 15% 20%,
-      rgba(150, 20, 20, 0.06),
-      transparent 60%
-    ),
-    radial-gradient(
-      900px 520px at 85% 80%,
-      rgba(150, 20, 20, 0.05),
-      transparent 60%
-    );
-  opacity: .9;
-}
-
 .container {
-  position: relative;
-  z-index: 1;
   width: min(1180px, calc(100% - 28px));
   margin: 0 auto;
 }
@@ -142,12 +119,14 @@ const { t } = Astro.props;
   color: #16161a;
 }
 
+/* 🔥 TEXTE DE SECTION — PLUS LISIBLE */
 .p {
   margin: 12px 0 0;
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.7;
-  color: rgba(29,29,31,0.7);
+  font-weight: 500;
+  color: rgba(29,29,31,0.82);
 }
 
 /* =========================
@@ -160,14 +139,18 @@ const { t } = Astro.props;
 }
 
 /* =========================
-   CARD BASE
+   CARD BASE (INTERNAL ACCENT)
 ========================= */
 .card {
   background: rgba(255,255,255,0.82);
   border-radius: 22px;
   padding: 22px;
+
   border: 1px solid rgba(150,20,20,0.16);
-  box-shadow: 0 30px 80px rgba(0,0,0,0.08);
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.08),
+    0 0 0 1px rgba(150,20,20,0.04);
 }
 
 /* =========================
@@ -191,22 +174,27 @@ const { t } = Astro.props;
   gap: 6px;
 }
 
+/* 🔥 LABEL PLUS PRÉSENT */
 label {
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
-  color: rgba(29,29,31,0.75);
+  color: rgba(29,29,31,0.82);
 }
 
 input,
 textarea {
   font-family: var(--font-body);
   font-size: 14px;
+  font-weight: 500;
   padding: 12px 14px;
   border-radius: 14px;
+
   border: 1px solid rgba(0,0,0,0.08);
   background: #fff;
   outline: none;
+
+  color: rgba(29,29,31,0.88);
 }
 
 textarea {
@@ -250,11 +238,13 @@ textarea:focus {
   transform: translateY(-1px);
 }
 
+/* 🔥 NOTE — PLUS LISIBLE MAIS DISCRÈTE */
 .note {
   margin-top: 6px;
   font-family: var(--font-body);
   font-size: 12px;
-  color: rgba(29,29,31,0.55);
+  font-weight: 500;
+  color: rgba(29,29,31,0.68);
 }
 
 /* =========================
@@ -272,16 +262,18 @@ textarea:focus {
   font-weight: 600;
   font-size: 16px;
   letter-spacing: -0.3px;
-  color: rgba(29,29,31,0.9);
+  color: rgba(29,29,31,0.92);
 }
 
+/* 🔥 LISTES — MEILLEURE PRÉSENCE */
 .info ul {
   margin: 0;
   padding-left: 16px;
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(29,29,31,0.72);
+  font-weight: 500;
+  color: rgba(29,29,31,0.82);
 }
 
 /* =========================
