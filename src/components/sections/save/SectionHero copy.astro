@@ -1,0 +1,156 @@
+---
+const { t, lang } = Astro.props;
+
+/**
+ * Logos (dossier: /public/logos/*.svg)
+ * 6 entités + le groupe (centre)
+ */
+const logos = {
+  center: "/logos/flexo-monde.svg",
+  nodes: [
+    { key: "studiofl", src: "/logos/studiofl.svg", label: "Studio FL" },
+    { key: "pps", src: "/logos/pps.svg", label: "PPS" },
+    { key: "inkworld", src: "/logos/inkworld.svg", label: "INK World" },
+    { key: "etiqplus", src: "/logos/etiqplus.svg", label: "Étiquettes Plus" },
+    { key: "cps", src: "/logos/cps.svg", label: "CPS" },
+    { key: "te", src: "/logos/TE.svg", label: "Techno Étiquettes" },
+  ],
+};
+---
+
+<section id="top" class="hero" data-hero>
+  <div class="wrap">
+    <!-- =========================
+         TOP: VISUEL (logos)
+    ========================== -->
+    <div class="visual" aria-hidden="true">
+      <div class="system" data-system>
+        <div class="softGlow" aria-hidden="true"></div>
+
+        <svg class="wires" viewBox="0 0 1000 720" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="glowBlue" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.2" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <linearGradient id="wireGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="rgba(60,140,255,0.05)" />
+              <stop offset="0.45" stop-color="rgba(60,140,255,0.42)" />
+              <stop offset="1" stop-color="rgba(60,140,255,0.06)" />
+            </linearGradient>
+          </defs>
+
+          <g id="wireLayer" filter="url(#glowBlue)"></g>
+          <circle id="orbitGuide" cx="500" cy="360" r="240" fill="none" stroke="rgba(0,0,0,0)" />
+
+          <g id="orb">
+            <circle r="7" cx="0" cy="0" fill="rgba(60,140,255,0.95)"></circle>
+            <circle r="18" cx="0" cy="0" fill="rgba(60,140,255,0.14)"></circle>
+          </g>
+        </svg>
+
+        <div class="hub" data-hub>
+          <div class="hubRing"></div>
+          <img class="hubLogo" src={logos.center} alt="FLEXO MONDE" loading="eager" />
+        </div>
+
+        {logos.nodes.map((n) => (
+          <button class="node" type="button" data-node={n.key} title={n.label}>
+            <span class="nodeRing" aria-hidden="true"></span>
+            <img class="nodeLogo" src={n.src} alt={n.label} loading="eager" />
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- =========================
+         TEXTE
+    ========================== -->
+    <div class="copy" data-hero-copy>
+      <div class="eyebrow">{t.hero.eyebrow}</div>
+      <h1 class="title">{t.hero.title}</h1>
+      <p class="subtitle">{t.hero.subtitle}</p>
+
+      <div class="ctaRow">
+        <a class="btn primary" href={`/${lang}/#contact`}>{t.hero.ctaPrimary}</a>
+        <a class="btn ghost" href={`/${lang}/#services`}>{t.hero.ctaSecondary}</a>
+      </div>
+
+      <div class="badges">
+        {t.hero.badges.map((b) => <span class="badge">{b}</span>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(() => {
+  const hero = document.querySelector("[data-hero]");
+  const system = document.querySelector("[data-system]");
+  const copy = document.querySelector("[data-hero-copy]");
+
+  if (!hero || !system || !copy) return;
+
+  function clamp(v, min = 0, max = 1) {
+    return Math.min(max, Math.max(min, v));
+  }
+
+  function onScroll() {
+    const r = hero.getBoundingClientRect();
+    const vh = window.innerHeight;
+
+    // progression du scroll DANS le hero
+    const progress = clamp((vh - r.top) / (r.height * 0.85));
+
+    // logos → droite
+    system.style.transform = `translateX(${progress * 140}px)`;
+    system.style.opacity = String(1 - progress * 0.15);
+
+    // texte → gauche → centre
+    copy.style.opacity = String(progress);
+    copy.style.transform = `translateX(${(1 - progress) * -120}px) translateY(${(1 - progress) * 22}px)`;
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+<style>
+.hero{
+  position: relative;
+  padding: 64px 0 44px;
+}
+
+.wrap{
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+  display: grid;
+  gap: 26px;
+}
+
+.visual{
+  display: flex;
+  justify-content: center;
+}
+
+.system{
+  position: relative;
+  width: min(720px, 100%);
+  height: clamp(440px, 52vw, 620px);
+  transition: transform 0.1s linear, opacity 0.1s linear;
+}
+
+.copy{
+  max-width: 860px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateX(-120px) translateY(22px);
+  transition: none;
+  text-align: center;
+}
+</style>

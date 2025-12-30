@@ -1,0 +1,73 @@
+---
+export const prerender = true;
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: "fr" } },
+    { params: { lang: "en" } }
+  ];
+}
+
+import Layout from "../../components/core/Layout.astro";
+import Header from "../../components/core/Header.astro";
+import Particles from "../../components/core/Particles.astro";
+
+
+import SectionHero from "../../components/sections/SectionHero.astro";
+import SectionEntities from "../../components/sections/SectionEntities.astro";
+import SectionAbout from "../../components/sections/SectionAbout.astro";
+import SectionEngagement from "../../components/sections/SectionEngagement.astro";
+import SectionServices from "../../components/sections/SectionServices.astro";
+import SectionProduction from "../../components/sections/SectionProduction.astro";
+import SectionClients from "../../components/sections/SectionClients.astro";
+import SectionSuppliers from "../../components/sections/SectionSuppliers.astro";
+import SectionContact from "../../components/sections/SectionContact.astro";
+import SectionFooter from "../../components/sections/SectionFooter.astro";
+
+import { copy, type Lang } from "../../i18n";
+
+const langParam = Astro.params.lang;
+const lang: Lang = (langParam === "en" ? "en" : "fr");
+const t = copy[lang];
+
+const title =
+  lang === "fr"
+    ? "Studio FL — Flexo & Photopolymère"
+    : "Studio FL — Flexo & Photopolymer";
+
+const description =
+  lang === "fr"
+    ? "Studio FL — conception, photopolymère, gravure CDI, impression et finitions pour la flexographie."
+    : "Studio FL — artwork, photopolymer, CDI engraving, printing and finishing for flexo.";
+---
+<Layout title={title} description={description} lang={lang}>
+  <Particles density={72} speed={0.33} tint="255,64,129" />
+
+  <div class="page">
+    <Header t={t} lang={lang} />
+
+    <main class="main">
+      <SectionHero t={t} lang={lang} />
+      <SectionEntities t={t} />
+       <SectionAbout t={t} />
+      <SectionEngagement t={t} />
+      <SectionServices t={t} />
+      <SectionProduction t={t} />
+      <SectionClients t={t} />
+      <SectionSuppliers t={t} />
+      <SectionContact t={t} />
+    </main>
+
+    <SectionFooter t={t} lang={lang} />
+  </div>
+
+  <style>
+    .page { position: relative; z-index: 1; }
+    .main { position: relative; z-index: 1; }
+
+    /* Continuité visuelle : aucune coupure */
+    :global(section) {
+      background: transparent;
+    }
+  </style>
+</Layout>

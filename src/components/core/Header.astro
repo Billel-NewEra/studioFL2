@@ -3,10 +3,12 @@ const { t, lang } = Astro.props;
 const links = [
   { id: "top", label: t.nav.home },
   { id: "entities", label: t.nav.entities },
-  { id: "services", label: t.nav.services },
   { id: "about", label: t.nav.about },
-  { id: "methods", label: t.nav.methods },
+  { id: "engagement", label: t.nav.methods },
+  { id: "services", label: t.nav.services },
+  { id: "production", label: t.nav.production },
   { id: "clients", label: t.nav.clients },
+  { id: "suppliers", label: t.nav.suppliers },
   { id: "contact", label: t.nav.contact }
 ];
 ---
@@ -14,10 +16,10 @@ const links = [
 <header class="hdr" id="siteHeader">
   <div class="inner">
     <!-- BRAND -->
-    <a class="brand" href={`/${lang}/#top`} aria-label="Studio FL">
-      <span class="mark">FL</span>
-      <span class="word">Studio FL</span>
-      <span class="sub">Flexo • Photopolymère</span>
+    <a class="brand" href={`/${lang}/#top`} aria-label="FLEXO MONDE">
+      <span class="mark">FM</span>
+      <span class="word">FLEXO&nbsp;MONDE</span>
+      <span class="sub">Impression • Flexographie • Emballage</span>
     </a>
 
     <!-- NAV -->
@@ -52,7 +54,9 @@ const links = [
         aria-expanded="false"
         data-burger
       >
-        <span></span><span></span>
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
     </div>
   </div>
@@ -119,11 +123,11 @@ const links = [
    COLOR SYSTEM (LOCAL)
 ========================= */
 :root {
-  --accent: #8f1d1d;                 /* carmin sombre */
-  --accent-soft: rgba(143,29,29,0.10);
-  --accent-border: rgba(143,29,29,0.22);
-  --accent-strong: rgba(143,29,29,0.35);
-  --accent-gradient: linear-gradient(135deg, #7a1616, #a61f1f);
+  --accent: #1e5bd8; /* bleu industriel */
+  --accent-soft: rgba(30,91,216,0.10);
+  --accent-border: rgba(30,91,216,0.22);
+  --accent-strong: rgba(30,91,216,0.35);
+  --accent-gradient: linear-gradient(135deg, #1b4fd0, #2f6cf0);
   --text-muted: rgba(29,29,31,0.65);
 }
 
@@ -156,14 +160,15 @@ const links = [
   backdrop-filter: blur(12px);
 
   border: 1px solid var(--accent-border);
-  box-shadow: 0 12px 34px rgba(0,0,0,0.08);
+  box-shadow: none;
 }
 
 /* =========================
    BRAND
 ========================= */
 .brand {
-  display: grid;
+  display: inline-grid;
+  width: fit-content;
   grid-template-columns: auto 1fr;
   grid-template-rows: auto auto;
   gap: 0 10px;
@@ -186,7 +191,6 @@ const links = [
   color: #fff;
 
   background: var(--accent-gradient);
-  box-shadow: 0 10px 22px var(--accent-strong);
 }
 
 .word {
@@ -200,7 +204,7 @@ const links = [
 .sub {
   font-family: var(--font-body);
   font-size: 12px;
-  color: var(--text-muted);
+  color: rgba(29, 29, 31, 0.88);
 }
 
 /* =========================
@@ -263,9 +267,7 @@ const links = [
   background: rgba(255,255,255,0.95);
   border: 1px solid var(--accent-border);
 
-  box-shadow:
-    0 8px 20px rgba(0,0,0,0.06),
-    0 1px 0 rgba(255,255,255,0.6) inset;
+  box-shadow: none;
 
   transition:
     background 200ms ease,
@@ -276,8 +278,8 @@ const links = [
 
 .lang:hover {
   background: var(--accent-soft);
-  box-shadow: 0 14px 30px var(--accent-strong);
-  transform: translateY(-1px);
+  box-shadow: none;
+  transform: none;  
 }
 
 /* =========================
@@ -293,6 +295,7 @@ const links = [
   flex-direction: column;
   gap: 6px;
   justify-content: center;
+  align-items: center;
 }
 
 .burger span {
@@ -333,4 +336,35 @@ const links = [
   .nav { display: none; }
   .burger { display: flex; }
 }
+
+@media (max-width: 640px) {
+  .inner {
+    width: calc(100% - 64px);
+  }
+}
+
+@media (max-width: 640px) {
+  .brand {
+    grid-template-rows: auto;
+    align-items: center;
+  }
+
+  .mark {
+    grid-row: auto;
+  }
+
+  .word {
+    align-self: center;
+  }
+}
+
+
+
+@media (max-width: 480px) {
+  .sub {
+    display: none;
+  }
+}
+
+
 </style>

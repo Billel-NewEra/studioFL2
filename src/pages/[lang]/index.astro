@@ -11,13 +11,17 @@ export function getStaticPaths() {
 import Layout from "../../components/core/Layout.astro";
 import Header from "../../components/core/Header.astro";
 import Particles from "../../components/core/Particles.astro";
+import BackgroundPremium from "../../components/background/BackgroundPremium.astro";
+import ParticlesBackground from "../../components/background/ParticlesBackground.astro";
 
 import SectionHero from "../../components/sections/SectionHero.astro";
 import SectionEntities from "../../components/sections/SectionEntities.astro";
-import SectionServices from "../../components/sections/SectionServices.astro";
 import SectionAbout from "../../components/sections/SectionAbout.astro";
-import SectionMethods from "../../components/sections/SectionMethods.astro";
+import SectionEngagement from "../../components/sections/SectionEngagement.astro";
+import SectionServices from "../../components/sections/SectionServices.astro";
+import SectionProduction from "../../components/sections/SectionProduction.astro";
 import SectionClients from "../../components/sections/SectionClients.astro";
+import SectionSuppliers from "../../components/sections/SectionSuppliers.astro";
 import SectionContact from "../../components/sections/SectionContact.astro";
 import SectionFooter from "../../components/sections/SectionFooter.astro";
 
@@ -38,7 +42,8 @@ const description =
     : "Studio FL — artwork, photopolymer, CDI engraving, printing and finishing for flexo.";
 ---
 <Layout title={title} description={description} lang={lang}>
-  <Particles density={72} speed={0.33} tint="255,64,129" />
+  <BackgroundPremium />
+  <ParticlesBackground />
 
   <div class="page">
     <Header t={t} lang={lang} />
@@ -46,10 +51,12 @@ const description =
     <main class="main">
       <SectionHero t={t} lang={lang} />
       <SectionEntities t={t} />
+       <SectionAbout t={t} />
+      <SectionEngagement t={t} />
       <SectionServices t={t} />
-      <SectionAbout t={t} />
-      <SectionMethods t={t} />
+      <SectionProduction t={t} />
       <SectionClients t={t} />
+      <SectionSuppliers t={t} />
       <SectionContact t={t} />
     </main>
 

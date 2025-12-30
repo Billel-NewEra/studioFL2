@@ -1,0 +1,120 @@
+---
+/**
+ * BackgroundPremium.astro
+ * Option A — Fond abstrait premium (CSS only)
+ *
+ * - Zéro JS
+ * - Zéro Canvas
+ * - Zéro dépendance
+ * - Ultra performant
+ * - Mode global (par défaut)
+ * - Mode scoped (si prop `scoped`)
+ */
+
+const { scoped = false } = Astro.props;
+---
+
+<div
+  class={`bg-premium ${scoped ? "scoped" : "global"}`}
+  aria-hidden="true"
+></div>
+
+<style>
+/* ================================
+   VARIABLES (Flexo Monde)
+   Tu peux ajuster ici tranquillement
+================================= */
+.bg-premium {
+  --c1: #0b1f2a; /* bleu pétrole */
+  --c2: #102a44; /* bleu profond */
+  --c3: #123a32; /* vert technique discret */
+  --c4: #1a2230; /* indigo industriel */
+  --noise-opacity: 0.06;
+}
+
+/* ================================
+   POSITIONNEMENT
+================================= */
+.bg-premium.global {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+}
+
+.bg-premium.scoped {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* ================================
+   FOND PRINCIPAL
+================================= */
+.bg-premium {
+  pointer-events: none;
+  background:
+    radial-gradient(
+      1200px 800px at 10% 10%,
+      var(--c2),
+      transparent 60%
+    ),
+    radial-gradient(
+      1000px 700px at 90% 20%,
+      var(--c3),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 900px at 50% 90%,
+      var(--c4),
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      var(--c1),
+      #05080d
+    );
+  background-size: 200% 200%;
+  animation: bg-shift 60s ease-in-out infinite alternate;
+}
+
+/* ================================
+   GRAIN / NOISE (effet premium)
+================================= */
+.bg-premium::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'>\
+<filter id='n'>\
+<feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/>\
+</filter>\
+<rect width='120' height='120' filter='url(%23n)' opacity='0.5'/>\
+</svg>");
+  opacity: var(--noise-opacity);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* ================================
+   ANIMATION LENTE
+================================= */
+@keyframes bg-shift {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+/* ================================
+   MOBILE (plus calme)
+================================= */
+@media (max-width: 768px) {
+  .bg-premium {
+    animation-duration: 90s;
+    --noise-opacity: 0.04;
+  }
+}
+</style>

@@ -1,0 +1,205 @@
+---
+const { t } = Astro.props;
+---
+
+<section id="entities" class="entities">
+  <div class="wrap">
+    <!-- ===== HEAD ===== -->
+    <header class="head">
+      <h2 class="h2" data-reveal style="--d:0ms">
+        {t.entities.title}
+      </h2>
+      <p class="p" data-reveal style="--d:120ms">
+        {t.entities.subtitle}
+      </p>
+    </header>
+
+    <!-- ===== GRID ===== -->
+    <div class="grid">
+      {t.entities.cards.map((c, i) => (
+        <article class="card" data-reveal style={`--d:${200 + i * 120}ms`}>
+          <div class="logoWrap">
+            <img src={c.logo} alt={c.title} loading="lazy" />
+          </div>
+
+          <h3 class="h3">{c.title}</h3>
+          <p class="desc">{c.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+/* =========================
+   SECTION
+========================= */
+.entities{
+  padding: 96px 0;
+}
+
+.wrap{
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+}
+
+/* =========================
+   HEAD
+========================= */
+.head{
+  max-width: 72ch;
+}
+
+.h2{
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.6px;
+  color: #16161a;
+}
+
+.p{
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.75;
+  font-weight: 500;
+  color: rgba(29,29,31,.82);
+}
+
+/* =========================
+   GRID
+========================= */
+.grid{
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* =========================
+   CARD
+========================= */
+.card{
+  position: relative;
+  padding: 28px 26px 30px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.86);
+  border: 1px solid rgba(0,0,0,0.06);
+
+  box-shadow:
+    0 18px 52px rgba(0,0,0,0.08),
+    0 0 0 1px rgba(150,20,20,0.03);
+
+  transition:
+    transform 220ms cubic-bezier(.2,.8,.2,1),
+    box-shadow 220ms ease;
+}
+
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 32px 84px rgba(0,0,0,0.14);
+}
+
+/* =========================
+   LOGO
+========================= */
+.logoWrap{
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+
+.logoWrap img{
+  max-height: 100%;
+  max-width: 160px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.12));
+}
+
+/* =========================
+   CONTENT
+========================= */
+.h3{
+  margin-top: 18px;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+  color: rgba(29,29,31,0.95);
+}
+
+.desc{
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  font-weight: 500;
+  color: rgba(29,29,31,0.82);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1000px){
+  .grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px){
+  .entities{
+    padding: 64px 0;
+  }
+  .grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   REVEAL
+========================= */
+[data-reveal]{
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 420ms ease,
+    transform 480ms cubic-bezier(.22,.61,.36,1);
+  transition-delay: var(--d, 0ms);
+}
+
+[data-reveal].is-in{
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+
+.card{
+  border: 1px solid rgba(150, 20, 20, 0.22);
+  box-shadow:
+    0 18px 52px rgba(0,0,0,0.08),
+    0 0 0 1px rgba(150,20,20,0.04);
+}
+</style>
+
+<script is:inline>
+(() => {
+  const section = document.querySelector("#entities");
+  if (!section) return;
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (entries[0].isIntersecting) {
+        section
+          .querySelectorAll("[data-reveal]")
+          .forEach(el => el.classList.add("is-in"));
+        io.disconnect();
+      }
+    },
+    { threshold: 0.4 }
+  );
+
+  io.observe(section);
+})();
+</script>

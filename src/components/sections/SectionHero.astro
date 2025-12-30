@@ -1,11 +1,77 @@
 ---
 const { t, lang } = Astro.props;
+
+/**
+ * Logos (dossier: /public/logos/*.svg)
+ * 6 entités + le groupe (centre)
+ */
+const logos = {
+  center: "/logos/flexo-monde.svg",
+  nodes: [
+    { key: "studiofl", src: "/logos/studiofl.svg", label: "Studio FL" },
+    { key: "pps", src: "/logos/pps.svg", label: "PPS" },
+    { key: "inkworld", src: "/logos/inkworld.svg", label: "INK World" },
+    { key: "etiqplus", src: "/logos/etiqplus.svg", label: "Étiquettes Plus" },
+    { key: "cps", src: "/logos/cps.svg", label: "CPS" },
+    { key: "te", src: "/logos/TE.svg", label: "Techno Étiquettes" },
+  ],
+};
 ---
 
 <section id="top" class="hero">
-  <div class="wrap">
-    <!-- ===== LEFT ===== -->
-    <div class="left">
+  <div class="wrap heroGrid">
+    <!-- =========================
+         TOP: VISUEL (logos) — visible tout de suite
+    ========================== -->
+    <div class="visual" aria-hidden="true">
+      <div class="system" data-system>
+        <div class="softGlow" aria-hidden="true"></div>
+
+        <svg class="wires" viewBox="0 0 1000 720" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="glowBlue" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.2" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <linearGradient id="wireGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="rgba(60,140,255,0.05)" />
+              <stop offset="0.45" stop-color="rgba(60,140,255,0.42)" />
+              <stop offset="1" stop-color="rgba(60,140,255,0.06)" />
+            </linearGradient>
+          </defs>
+
+          <g id="wireLayer" filter="url(#glowBlue)"></g>
+
+        </svg>
+
+        <!-- Centre -->
+        <div class="hub" data-hub>
+          <div class="hubRing"></div>
+          <div class="hubOrbit">
+            <span class="hubOrb"></span>
+          </div>
+          <img class="hubLogo" src={logos.center} alt="FLEXO MONDE" loading="eager" />
+        </div>
+
+        <!-- Noeuds -->
+        {logos.nodes.map((n) => (
+          <button class="node" type="button" data-node={n.key} title={n.label}>
+            <span class="nodeRing" aria-hidden="true"></span>
+            <img class="nodeLogo" src={n.src} alt={n.label} loading="eager" />
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- =========================
+         BOTTOM: TEXTE — apparaît au scroll (Option A)
+         (inchangé niveau contenu/typo/CTA/badges)
+    ========================== -->
+    <div class="copy" data-hero-copy>
       <div class="eyebrow" data-reveal style="--d:0ms">
         {t.hero.eyebrow}
       </div>
@@ -31,62 +97,479 @@ const { t, lang } = Astro.props;
         {t.hero.badges.map((b) => <span class="badge">{b}</span>)}
       </div>
     </div>
-
-    <!-- ===== RIGHT ===== -->
-    <div class="right" aria-hidden="true">
-      <div class="card" data-reveal style="--d:120ms">
-        <div class="shine"></div>
-
-        <div class="cap">Studio FL</div>
-        <div class="big">Flexo-ready</div>
-        <div class="mini">Workflow · contrôle · délai</div>
-
-        <div class="grid">
-          <div class="g">
-            <div class="k">Régularité</div>
-            <div class="v">Production stable</div>
-          </div>
-          <div class="g">
-            <div class="k">Qualité</div>
-            <div class="v">Contrôle & conformité</div>
-          </div>
-          <div class="g">
-            <div class="k">Vitesse</div>
-            <div class="v">Réponse rapide</div>
-          </div>
-          <div class="g">
-            <div class="k">Finition</div>
-            <div class="v">Découpe & dorure</div>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
+<script is:inline>
+(() => {
+
+  /* ===========================
+     0) Fade-in logos on load
+  =========================== */
+  const system = document.querySelector("[data-system]");
+  if (system) {
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        system.style.opacity = "1";
+      }, 120);
+    });
+  }
+
+  /* ===========================
+     1) HERO scroll-step reveal (FIXED)
+  =========================== */
+  const copy = document.querySelector("[data-hero-copy]");
+  const hero = document.querySelector("#top");
+
+  if (copy && hero) {
+    let revealed = false;
+    let unlocked = false;
+    let scrollPower = 0;
+
+    const SCROLL_THRESHOLD = 800;
+
+    // 🔒 reveal définitif (sécurité centrale)
+    const forceRevealCopy = () => {
+      if (!copy.classList.contains("is-in")) {
+        copy.classList.add("is-in");
+      }
+      revealed = true;
+      unlocked = true;
+    };
+
+    const initHeroScroll = () => {
+      const initialY = window.scrollY;
+
+      // 👉 si on n’est PAS vraiment au top → jamais de blocage
+      if (initialY > 5) {
+        forceRevealCopy();
+        return;
+      }
+
+      const onWheel = (e) => {
+        if (unlocked) return;
+        if (e.deltaY <= 0) return;
+
+        e.preventDefault();
+        scrollPower += e.deltaY;
+
+        // Step 1 : reveal texte
+        if (!revealed && scrollPower > 250) {
+          copy.classList.add("is-in");
+          revealed = true;
+        }
+
+        // Step 2 : libérer scroll normal
+        if (revealed && scrollPower > SCROLL_THRESHOLD) {
+          unlocked = true;
+          window.removeEventListener("wheel", onWheel);
+        }
+      };
+
+      // 🔥 sécurité : si hero visible + scroll déjà effectué
+      const ioHero = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+
+          if (entry.isIntersecting && window.scrollY > 10) {
+            forceRevealCopy();
+            window.removeEventListener("wheel", onWheel);
+          }
+
+          // quitter le hero = jamais bloquer
+          if (!entry.isIntersecting && !unlocked) {
+            unlocked = true;
+            window.removeEventListener("wheel", onWheel);
+          }
+        },
+        { threshold: 0.2 }
+      );
+      ioHero.observe(hero);
+
+      window.addEventListener("wheel", onWheel, { passive: false });
+    };
+
+    // attendre restauration scroll + layout stable
+    requestAnimationFrame(() =>
+      requestAnimationFrame(initHeroScroll)
+    );
+
+    // 🔗 navigation par ancre / navbar
+    window.addEventListener("hashchange", () => {
+      setTimeout(() => {
+        if (window.scrollY > 10) {
+          forceRevealCopy();
+        }
+      }, 60);
+    });
+    // ✅ 🔥 LA LIGNE QUI MANQUAIT
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!revealed && window.scrollY > 120) {
+        forceRevealCopy();
+      }
+    },
+    { passive: true }
+  );
+  }
+
+  /* ===========================
+     2) Logos system animation
+     (inchangé – PERF OK)
+  =========================== */
+  const root = document.querySelector("[data-system]");
+  if (!root) return;
+
+  const hub = root.querySelector("[data-hub]");
+  const nodes = Array.from(root.querySelectorAll("[data-node]"));
+  const wireLayer = root.querySelector("#wireLayer");
+
+  const state = {
+    t0: performance.now(),
+    floatAmp: 11,
+    floatSpeed: 0.75,
+    raf: 0,
+    running: false,
+  };
+
+  let laidOut = false;
+  const vbW = 1000, vbH = 720;
+
+  function sizeOf(el) {
+    const r = el.getBoundingClientRect();
+    return { w: r.width, h: r.height };
+  }
+
+  function setPos(el, x, y) {
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  }
+
+  function layout() {
+  const { w, h } = sizeOf(root);
+  if (!w || !h) return;
+
+  const cx = w * 0.52;
+  const cy = h * 0.52;
+
+  const hubRect = hub.getBoundingClientRect();
+  setPos(hub, cx - hubRect.width / 2, cy - hubRect.height / 2);
+
+  const rBase = Math.max(185, Math.min(Math.min(w, h) * 0.34, 275));
+  const n = nodes.length;
+  const startAngle = -Math.PI / 2;
+
+  // positions nodes
+  nodes.forEach((el, i) => {
+    const a = startAngle + (i * 2 * Math.PI) / n;
+    const rect = el.getBoundingClientRect();
+
+    const x = cx + Math.cos(a) * rBase;
+    const y = cy + Math.sin(a) * rBase;
+
+    setPos(el, x - rect.width / 2, y - rect.height / 2);
+    el.dataset.cx = x;
+    el.dataset.cy = y;
+  });
+
+  /* =========================
+     🔗 REBUILD WIRES (MISSING)
+  ========================= */
+  const vbW = 1000, vbH = 720;
+  const sx = vbW / w;
+  const sy = vbH / h;
+
+  const hubCX = cx * sx;
+  const hubCY = cy * sy;
+
+  wireLayer.innerHTML = "";
+
+  nodes.forEach((el) => {
+    const x = parseFloat(el.dataset.cx) * sx;
+    const y = parseFloat(el.dataset.cy) * sy;
+
+    const mx = (hubCX + x) / 2;
+    const my = (hubCY + y) / 2 - 20;
+
+    // soft glow
+    const p2 = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p2.setAttribute("d", `M ${hubCX} ${hubCY} Q ${mx} ${my} ${x} ${y}`);
+    p2.setAttribute("fill", "none");
+    p2.setAttribute("stroke", "rgba(60,140,255,0.10)");
+    p2.setAttribute("stroke-width", "7");
+    p2.setAttribute("stroke-linecap", "round");
+    p2.classList.add("wireSoft");
+    wireLayer.appendChild(p2);
+
+    // dashed wire
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", `M ${hubCX} ${hubCY} Q ${mx} ${my} ${x} ${y}`);
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", "url(#wireGrad)");
+    p.setAttribute("stroke-width", "2");
+    p.setAttribute("stroke-linecap", "round");
+    p.setAttribute("stroke-dasharray", "10 14");
+    p.classList.add("wire");
+    wireLayer.appendChild(p);
+  });
+
+  root._wires = Array.from(wireLayer.querySelectorAll(".wire"));
+}
+
+  function layoutOnce() {
+    if (laidOut) return;
+    layout();
+    laidOut = true;
+  }
+
+  function tick(now) {
+    if (!state.running) return;
+
+    const t = (now - state.t0) / 1000;
+
+    nodes.forEach((el, i) => {
+      const fx = Math.cos(t * state.floatSpeed + i) * state.floatAmp;
+      const fy = Math.sin(t * state.floatSpeed * 1.1 + i) * state.floatAmp * 0.8;
+      setPos(el, el.dataset.cx - el.offsetWidth / 2 + fx,
+                 el.dataset.cy - el.offsetHeight / 2 + fy);
+    });
+
+    root._wires?.forEach((p, i) => {
+      p.style.strokeDashoffset = String(-(t * 26 + i * 7));
+    });
+
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (state.running) return;
+    layoutOnce();
+    state.running = true;
+    state.t0 = performance.now();
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    state.running = false;
+    if (state.raf) cancelAnimationFrame(state.raf);
+    state.raf = 0;
+  }
+
+  new ResizeObserver(() => {
+    laidOut = false;
+    layoutOnce();
+  }).observe(root);
+
+  new IntersectionObserver(
+    (entries) => entries[0].isIntersecting ? start() : stop(),
+    { threshold: 0.12, rootMargin: "120px 0px 120px 0px" }
+  ).observe(root);
+
+})();
+</script>
+
+
 <style>
 /* =========================
-   HERO LAYOUT
+   HERO (vertical)
 ========================= */
-.hero {
+.hero{
   position: relative;
   z-index: 1;
-  padding: 84px 0 36px;
+  padding: 64px 0 44px;
 }
 
-.wrap {
+.wrap{
   width: min(1180px, calc(100% - 28px));
   margin: 0 auto;
+}
+
+/* grille hero : TEXTE à gauche, LOGOS à droite */
+.heroGrid{
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 34px;
+  grid-template-columns: 1fr 1.1fr;
+  grid-template-areas: "copy visual";
   align-items: center;
+  gap: 48px;
+}
+.visual{ grid-area: visual; }
+.copy{ grid-area: copy; }
+
+/* =========================
+   TOP: VISUAL (logos system)
+========================= */
+.visual{
+  display: flex;
+  justify-content: center;
+}
+
+/* ✅ ici: aucun background, aucune bordure, aucun “panel” */
+.system{
+  position: relative;
+  width: min(720px, 100%);
+  height: clamp(440px, 52vw, 620px);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+
+  /* apparition douce */
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+/* glow très soft, sans rectangle visible */
+.softGlow{
+  position: absolute;
+  inset: -180px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 52% 52%, rgba(60,140,255,0.12), transparent 60%),
+    radial-gradient(circle at 52% 52%, rgba(0,0,0,0.10), transparent 62%);
+  filter: blur(22px);
+  opacity: .35;
+  mix-blend-mode: multiply;
+}
+
+.wires{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.wire{ opacity: .95; }
+.wireSoft{ opacity: .60; }
+
+/* HUB */
+.hub{
+  position: absolute;
+  width: 164px;
+  height: 164px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow:
+    0 22px 60px rgba(0,0,0,0.12),
+    0 0 0 1px rgba(60,140,255,0.04);
+}
+
+.hubRing{
+  position: absolute;
+  inset: -10px;
+  border-radius: 999px;
+  border: 1px solid rgba(60,140,255,0.10);
+  box-shadow: 0 0 0 10px rgba(60,140,255,0.04);
+  opacity: .75;
 }
 
 /* =========================
-   LEFT
+   HUB — ORBITE CSS (PERF)
 ========================= */
-.eyebrow {
+
+.hubOrbit{
+  position: absolute;
+  inset: -10px; /* EXACTEMENT comme hubRing */
+  border-radius: 50%;
+  pointer-events: none;
+
+  animation: hubOrbitSpin 5s linear infinite;
+}
+
+.hubOrb{
+  position: absolute;
+  top: 50%;
+  left: 100%; /* pile sur le bord */
+  transform: translate(-50%, -50%);
+
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  background: #3c8cff;
+  box-shadow:
+     0 0 8px rgba(60,140,255,0.45);
+}
+
+/* rotation GPU only */
+@keyframes hubOrbitSpin{
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.hubLogo{
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px rgba(0,0,0,0.10));
+}
+
+/* NODES */
+.node{
+  position: absolute;
+  width: 132px;
+  height: 132px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(255,255,255,0.90);
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow:
+    0 18px 52px rgba(0,0,0,0.12),
+    0 0 0 1px rgba(60,140,255,0.03);
+  display: grid;
+  place-items: center;
+  cursor: default;
+  transition: box-shadow 180ms ease;
+}
+
+.nodeRing{
+  position: absolute;
+  inset: -9px;
+  border-radius: 999px;
+  border: 1px solid rgba(60,140,255,0.12);
+  opacity: .72;
+  pointer-events: none;
+}
+
+.nodeLogo{
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.10));
+}
+
+.node:hover{
+  box-shadow:
+    0 26px 72px rgba(0,0,0,0.16),
+    0 0 0 1px rgba(60,140,255,0.08);
+}
+
+/* =========================
+   BOTTOM: COPY (inchangé styles)
+   + reveal on scroll (Option A)
+========================= */
+.copy{
+  max-width: 860px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+  transition:
+    opacity 800ms cubic-bezier(.22,.61,.36,1),
+    transform 900ms cubic-bezier(.22,.61,.36,1);
+  will-change: auto;
+}
+
+.copy.is-in{
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.eyebrow{
   display: inline-flex;
   align-items: center;
   font-family: var(--font-body);
@@ -100,7 +583,7 @@ const { t, lang } = Astro.props;
   border: 1px solid rgba(150,20,20,0.22);
 }
 
-.title {
+.title{
   margin: 16px 0 0;
   font-family: var(--font-title);
   font-weight: 600;
@@ -110,8 +593,7 @@ const { t, lang } = Astro.props;
   color: #17171a;
 }
 
-/* 🔥 TEXTE HERO — LISIBILITÉ RENFORCÉE */
-.subtitle {
+.subtitle{
   margin: 14px 0 0;
   font-family: var(--font-body);
   font-size: 16px;
@@ -121,17 +603,14 @@ const { t, lang } = Astro.props;
   max-width: 56ch;
 }
 
-/* =========================
-   CTA
-========================= */
-.ctaRow {
+.ctaRow{
   margin-top: 22px;
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
 }
 
-.btn {
+.btn{
   height: 44px;
   padding: 0 18px;
   border-radius: 14px;
@@ -145,32 +624,29 @@ const { t, lang } = Astro.props;
   transition: transform 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms ease;
 }
 
-.btn:hover { transform: translateY(-1px); }
+.btn:hover{ transform: translateY(-1px); }
 
-.primary {
+.primary{
   color: #fff;
   background: linear-gradient(135deg, rgb(120,16,16), rgb(175,28,28));
   box-shadow: 0 18px 42px rgba(150,20,20,0.34);
 }
 
-.ghost {
+.ghost{
   color: rgba(29,29,31,0.9);
   background: rgba(255,255,255,0.74);
   border: 1px solid rgba(0,0,0,0.08);
   box-shadow: 0 14px 34px rgba(0,0,0,0.08);
 }
 
-/* =========================
-   BADGES
-========================= */
-.badges {
+.badges{
   margin-top: 18px;
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.badge {
+.badge{
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
@@ -181,104 +657,90 @@ const { t, lang } = Astro.props;
   border: 1px solid rgba(150,20,20,0.14);
 }
 
-/* =========================
-   RIGHT CARD
-========================= */
-.right {
-  display: flex;
-  justify-content: flex-end;
+/* Responsive */
+@media (max-width: 960px){
+  .heroGrid{
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "visual"
+      "copy";
+    gap: 28px;
+  }
+
+  /* Mobile: texte centré (comme ton style actuel) */
+  .copy{ text-align: center; margin: 0 auto; }
+  .eyebrow{ margin: 0 auto; }
+  .ctaRow, .badges{ justify-content: center; }
+  .subtitle{ margin-left: auto; margin-right: auto; }
 }
 
-.card {
-  position: relative;
-  width: min(520px, 100%);
-  padding: 18px;
-  border-radius: 24px;
-  background:
-    radial-gradient(650px 280px at 30% 18%, rgba(150,20,20,0.10), transparent 60%),
-    radial-gradient(520px 240px at 78% 10%, rgba(150,20,20,0.06), transparent 62%),
-    rgba(255,255,255,0.86);
-  border: 1px solid rgba(150,20,20,0.22);
-  box-shadow: 0 34px 78px rgba(0,0,0,0.14), 0 0 0 1px rgba(150,20,20,0.05);
-  overflow: hidden;
+@media (max-width: 560px){
+  .system{ height: clamp(380px, 74vw, 520px); }
+  .node{ width: 118px; height: 118px; }
+  .hub{ width: 154px; height: 154px; }
+}
+/* Desktop: texte à gauche */
+.copy{ text-align: left; }
+.eyebrow{ margin: 0; }
+.ctaRow, .badges{ justify-content: flex-start; }
+.subtitle{ margin-left: 0; margin-right: 0; }
+
+.copy > *{
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 600ms ease,
+    transform 600ms cubic-bezier(.22,.61,.36,1);
 }
 
-.shine {
-  position: absolute;
-  inset: -120px -100px auto auto;
-  width: 260px;
-  height: 260px;
-  background: radial-gradient(circle, rgba(255,255,255,0.55), transparent 60%);
-  transform: rotate(18deg);
-  opacity: .55;
+.copy.is-in > *{
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
-.cap {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .35px;
-  color: rgba(29,29,31,0.65);
-}
-
-.big {
-  margin-top: 10px;
-  font-family: var(--font-title);
-  font-weight: 600;
-  font-size: clamp(30px, 3.4vw, 40px);
-  letter-spacing: -0.5px;
-  color: #16161a;
-}
-
-/* 🔥 SOUS-TITRE PLUS PRÉSENT */
-.mini {
-  margin-top: 6px;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  color: rgba(29,29,31,0.78);
-}
-
-.grid {
-  margin-top: 18px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.g {
-  padding: 12px;
-  border-radius: 16px;
-  background: transparent;
-  border: 1px solid rgba(150,20,20,0.22);
-  transition: background-color 160ms ease, box-shadow 160ms ease;
-}
-
-.g:hover {
-  background: rgba(255,255,255,0.35);
-  box-shadow: 0 10px 28px rgba(0,0,0,0.08);
-}
-
-.k {
-  font-size: 12px;
-  font-weight: 700;
-  color: rgba(29,29,31,0.65);
-}
-
-/* 🔥 TEXTE MINI-CARDS PLUS LISIBLE */
-.v {
-  margin-top: 6px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: rgba(29,29,31,0.88);
-}
+.copy.is-in > *:nth-child(1){ transition-delay: 60ms; }
+.copy.is-in > *:nth-child(2){ transition-delay: 140ms; }
+.copy.is-in > *:nth-child(3){ transition-delay: 220ms; }
+.copy.is-in > *:nth-child(4){ transition-delay: 320ms; }
+.copy.is-in > *:nth-child(5){ transition-delay: 420ms; }
 
 /* =========================
-   RESPONSIVE
+   HERO — TEXT ONLY (DARK MODE)
+   ⚠️ NE TOUCHE PAS AU VISUEL
 ========================= */
-@media (max-width: 980px) {
-  .wrap { grid-template-columns: 1fr; gap: 22px; }
-  .right { justify-content: flex-start; }
-  .hero { padding-top: 62px; }
+
+/* Eyebrow */
+.eyebrow{
+  color: rgba(255,255,255,0.85);
+  background: rgba(180,30,30,0.18);
+  border-color: rgba(180,30,30,0.45);
+}
+
+/* Titre principal */
+.title{
+  color: #ffffff;
+}
+
+/* Sous-titre */
+.subtitle{
+  color: rgba(255,255,255,0.78);
+}
+
+/* Boutons */
+.primary{
+  color: #ffffff;
+}
+
+.ghost{
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.22);
+}
+
+/* Badges */
+.badge{
+  color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.18);
 }
 </style>

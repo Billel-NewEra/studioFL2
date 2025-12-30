@@ -1,0 +1,39 @@
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="FLEXO MONDE">
+
+  <defs>
+    <style>
+      .bg {
+        fill: #0f4fa3;
+      }
+      .outer {
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 14;
+      }
+      .inner {
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 6;
+      }
+      .text {
+        fill: #ffffff;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 700;
+        font-size: 76px;      /* ↓ réduit */
+        letter-spacing: 4px;  /* ↓ ajusté */
+      }
+    </style>
+  </defs>
+
+  <!-- OVALE -->
+  <ellipse cx="400" cy="150" rx="360" ry="120" class="bg"></ellipse>
+  <ellipse cx="400" cy="150" rx="360" ry="120" class="outer"></ellipse>
+  <ellipse cx="400" cy="150" rx="332" ry="100" class="inner"></ellipse>
+
+  <!-- TEXTE (centrage optique) -->
+  <text class="text" x="400" y="172" text-anchor="middle">
+    FLEXO MONDE
+  </text>
+
+</svg>

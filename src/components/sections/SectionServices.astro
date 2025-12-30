@@ -46,7 +46,7 @@ const { t } = Astro.props;
 .sec {
   position: relative;
   z-index: 1;
-  padding: 76px 0;
+  padding: 96px 0;
 }
 
 .container {
@@ -137,7 +137,11 @@ const { t } = Astro.props;
   padding: 12px;
   border-radius: 18px;
 
-  background: rgba(255,255,255,0.75);
+  background: linear-gradient(
+  180deg,
+  rgba(255,255,255,0.9),
+  rgba(245,247,249,0.86)
+);
   border: 1px solid rgba(150, 20, 20, 0.18);
 
   transition: transform 160ms cubic-bezier(.2,.8,.2,1);
@@ -191,5 +195,38 @@ const { t } = Astro.props;
   .groups {
     grid-template-columns: 1fr;
   }
+}
+/* =========================
+   SERVICES — DARK BACKGROUND ALIGNMENT
+   (TEXT + GROUP CONTAINERS ONLY)
+========================= */
+
+/* SECTION HEAD */
+#services .h2 {
+  color: #ffffff;
+}
+
+#services .p {
+  color: rgba(255,255,255,0.75);
+}
+
+/* GROUP CONTAINER = SOCLE SOMBRE */
+#services .group {
+  background: rgba(8, 18, 28, 0.52);
+  
+}
+
+/* GROUP TITLE */
+#services .gTitle {
+  color: rgba(255,255,255,0.92);
+}
+
+/* ITEM TEXT (reste clair mais lisible) */
+#services .itTitle {
+  color: rgba(29,29,31,0.92); /* inchangé */
+}
+
+#services .itDesc {
+  color: rgba(29,29,31,0.84); /* inchangé */
 }
 </style>

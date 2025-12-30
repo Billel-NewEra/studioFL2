@@ -1,44 +1,40 @@
 ---
 const { t } = Astro.props;
+
+const logos = [
+  "/logos/kodak-flexcel-nx.svg",
+  "/logos/pps.svg",
+  "/logos/thermoflexx.svg",
+  "/logos/artpro.svg",
+  "/logos/chespa.svg",
+  "/logos/cps.svg",
+  "/logos/etiqplus.svg"
+];
 ---
 
 <section id="clients" class="sec">
   <div class="container">
-    <div class="grid">
-      <!-- ===== LEFT ===== -->
-      <div class="left">
-        <h2 class="h2" data-reveal style="--d:0ms">
-          {t.clients.title}
-        </h2>
+    <!-- ===== HEAD ===== -->
+    <div class="head">
+      <h2 class="h2" data-reveal style="--d:0ms">
+        {t.clients.title}
+      </h2>
 
-        <p class="p" data-reveal style="--d:100ms">
-          {t.clients.subtitle}
-        </p>
+      <p class="p" data-reveal style="--d:100ms">
+        {t.clients.subtitle}
+      </p>
+    </div>
 
-        <ul class="bullets" data-reveal style="--d:180ms">
-          {t.clients.bullets.map((b) => (
-            <li class="li">
-              <span class="tick" aria-hidden="true"></span>
-              <span class="txt">{b}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- ===== RIGHT ===== -->
-      <div class="right" aria-hidden="true">
-        <div class="logoGrid" data-reveal style="--d:140ms">
-          {Array.from({ length: 8 }).map(() => (
-            <div class="logoPh">
-              <div class="l1"></div>
-              <div class="l2"></div>
+    <!-- ===== MARQUEE WRAP (clé du resserrage) ===== -->
+    <div class="marqueeWrap">
+      <div class="marquee" aria-hidden="true">
+        <div class="track">
+          {[...logos, ...logos].map((logo) => (
+            <div class="logo">
+              <img src={logo} alt="" loading="lazy" />
             </div>
           ))}
         </div>
-
-        <p class="note" data-reveal style="--d:260ms">
-          Références clients — logos remplaçables sans impact sur la mise en page.
-        </p>
       </div>
     </div>
   </div>
@@ -46,12 +42,12 @@ const { t } = Astro.props;
 
 <style>
 /* =========================
-   SECTION (NO BG)
+   SECTION
 ========================= */
 .sec {
+  padding: 96px 0;
   position: relative;
   z-index: 1;
-  padding: 74px 0;
 }
 
 .container {
@@ -59,29 +55,24 @@ const { t } = Astro.props;
   margin: 0 auto;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  align-items: start;
+/* =========================
+   HEAD
+========================= */
+.head {
+  max-width: 720px;
 }
 
-/* =========================
-   LEFT
-========================= */
 .h2 {
   margin: 0;
   font-family: var(--font-title);
   font-weight: 600;
   font-size: clamp(30px, 3.2vw, 42px);
-  line-height: 1.08;
   letter-spacing: -0.6px;
   color: #16161a;
 }
 
-/* 🔥 TEXTE DE SECTION — PLUS LISIBLE */
 .p {
-  margin: 12px 0 0;
+  margin-top: 12px;
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.75;
@@ -91,151 +82,95 @@ const { t } = Astro.props;
 }
 
 /* =========================
-   BULLETS
+   MARQUEE WRAP (RESSERRAGE RÉEL)
 ========================= */
-.bullets {
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-}
+.marqueeWrap {
+  margin-top: 42px;
 
-.li {
-  display: grid;
-  grid-template-columns: 18px 1fr;
-  gap: 10px;
-  align-items: center;
-
-  padding: 10px 12px;
-  border-radius: 16px;
-
-  background: rgba(255,255,255,0.78);
-  border: 1px solid rgba(150,20,20,0.18);
-}
-
-.tick {
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-
-  background: linear-gradient(
-    135deg,
-    rgb(150, 20, 20),
-    rgb(185, 30, 30)
-  );
-
-  box-shadow: 0 12px 28px rgba(150,20,20,0.30);
-  position: relative;
-}
-
-.tick::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 4px;
-  border-left: 2px solid rgba(255,255,255,0.95);
-  border-bottom: 2px solid rgba(255,255,255,0.95);
-  transform: rotate(-45deg);
-  top: 6px;
-  left: 5px;
-}
-
-/* 🔥 TEXTE BULLET — PLUS PRÉSENT */
-.txt {
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 500;
-  color: rgba(29,29,31,0.88);
+  /* 🔥 ICI : on resserre visuellement */
+  width: 86%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* =========================
-   RIGHT / LOGOS
+   MARQUEE
 ========================= */
-.logoGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  padding: 16px;
-
-  border-radius: 22px;
-  background: rgba(255,255,255,0.78);
-  border: 1px solid rgba(150,20,20,0.18);
-
-  box-shadow: 0 22px 55px rgba(0,0,0,0.08);
-}
-
-.logoPh {
-  height: 56px;
-  border-radius: 16px;
-
-  background: linear-gradient(
-    180deg,
-    rgba(255,255,255,0.80),
-    rgba(255,255,255,0.64)
-  );
-
-  border: 1px solid rgba(0,0,0,0.06);
-  position: relative;
+.marquee {
   overflow: hidden;
-}
+  position: relative;
+  padding: 12px 0;
 
-/* shimmer discret, interne */
-.logoPh::before {
-  content: "";
-  position: absolute;
-  inset: -40% -40%;
-  background: linear-gradient(
+  /* fade edges conservé */
+  mask-image: linear-gradient(
     90deg,
     transparent,
-    rgba(150,20,20,0.10),
+    black 14%,
+    black 86%,
     transparent
   );
-  transform: rotate(10deg);
-  animation: shimmer 3.2s infinite;
-  opacity: .45;
 }
 
-.l1,
-.l2 {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(29,29,31,0.14);
+.track {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  animation: scroll 38s linear infinite;
 }
 
-.l1 { top: 18px; }
-.l2 { top: 32px; width: 60%; }
+.logo {
+  display: grid;
+  place-items: center;
+  min-width: 140px;
+  height: 48px;
 
-/* 🔥 NOTE — PLUS LISIBLE */
-.note {
-  margin: 12px 0 0;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  color: rgba(29,29,31,0.72);
+  opacity: 0.8;
+  filter: grayscale(100%) brightness(1.05);
+  transition: opacity 200ms ease, filter 200ms ease;
+}
+
+.logo img {
+  max-height: 40px;
+  max-width: 120px;
+}
+
+.logo:hover {
+  opacity: 1;
+  filter: grayscale(0%);
 }
 
 /* =========================
    ANIMATION
 ========================= */
-@keyframes shimmer {
-  0% { transform: translateX(-30%) rotate(10deg); }
-  100% { transform: translateX(30%) rotate(10deg); }
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
 
 /* =========================
    RESPONSIVE
 ========================= */
 @media (max-width: 980px) {
-  .grid {
-    grid-template-columns: 1fr;
+  .marqueeWrap {
+    width: 92%;
+  }
+}
+
+@media (max-width: 640px) {
+  .track {
+    gap: 32px;
   }
 
-  .logoGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .logo {
+    min-width: 110px;
   }
+}
+/* HEAD — DARK MODE ALIGNMENT */
+.h2 {
+  color: #ffffff;
+}
+
+.p {
+  color: rgba(255,255,255,0.78);
 }
 </style>

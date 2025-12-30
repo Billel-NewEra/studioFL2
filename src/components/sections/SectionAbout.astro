@@ -47,7 +47,7 @@ const { t } = Astro.props;
 .sec {
   position: relative;
   z-index: 1;
-  padding: 72px 0;
+  padding: 96px 0;
 }
 
 .container {
@@ -119,8 +119,8 @@ const { t } = Astro.props;
 .card {
   padding: 16px;
   border-radius: 22px;
-  background: rgba(255,255,255,0.78);
-  border: 1px solid rgba(150,20,20,0.14);
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(150,20,20,0.16);
 
   box-shadow:
     0 22px 55px rgba(0,0,0,0.08),
@@ -179,5 +179,17 @@ const { t } = Astro.props;
   .grid {
     grid-template-columns: 1fr;
   }
+}
+/* =========================
+   ABOUT — TEXT ONLY (DARK BG)
+   Cartes & pills inchangées
+========================= */
+
+#about .h2{
+  color: #ffffff;
+}
+
+#about .p{
+  color: rgba(255,255,255,0.75);
 }
 </style>

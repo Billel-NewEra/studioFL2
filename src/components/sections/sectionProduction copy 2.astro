@@ -1,0 +1,132 @@
+---
+const { t } = Astro.props;
+
+/*
+  Images de production
+  → JPG / WebP recommandés
+*/
+const images = [
+  "/images/production/rolls-printing.jpg",
+  "/images/production/packaging-food.jpg",
+  "/images/production/labels-industrial.jpg",
+  "/images/production/color-swatches.jpg",
+  "/images/production/pharma-blister.jpg",
+  "/images/production/flexo-plates.jpg",
+];
+---
+
+<section id="production" class="sec">
+  <div class="container">
+
+    <!-- ===== HEAD ===== -->
+    <div class="head">
+      <h2 class="h2" data-reveal style="--d:0ms">
+        Savoir-faire & production
+      </h2>
+
+      <p class="p" data-reveal style="--d:120ms">
+        Impression flexographique maîtrisée, supports techniques et exigence
+        constante à chaque étape du process.
+      </p>
+    </div>
+
+    <!-- ===== GRID ===== -->
+    <div class="grid">
+      {images.map((src, i) => (
+        <figure class="item" data-reveal style={`--d:${180 + i * 80}ms`}>
+          <img src={src} alt="" loading="lazy" />
+        </figure>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+/* =========================
+   SECTION
+========================= */
+.sec {
+  padding: 96px 0;
+  position: relative;
+}
+
+.container {
+  width: min(1180px, calc(100% - 28px));
+  margin: 0 auto;
+}
+
+/* =========================
+   HEAD
+========================= */
+.head {
+  max-width: 680px;
+}
+
+.h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(30px, 3.2vw, 42px);
+  color: #16161a;
+}
+
+.p {
+  margin-top: 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.75;
+  font-weight: 500;
+  color: rgba(29,29,31,0.78);
+}
+
+/* =========================
+   GRID
+========================= */
+.grid {
+  margin-top: 48px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* =========================
+   ITEM
+========================= */
+.item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f5f6f8;
+}
+
+.item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+
+  transform: scale(1.02);
+  transition: transform 600ms ease, filter 400ms ease;
+}
+
+.item:hover img {
+  transform: scale(1.06);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

@@ -41,7 +41,7 @@ const { t } = Astro.props;
           </div>
           <div class="field">
             <label>Téléphone</label>
-            <input type="tel" placeholder="+33 …" />
+            <input type="tel" placeholder="+213 …" />
           </div>
         </div>
 
@@ -53,11 +53,6 @@ const { t } = Astro.props;
         <button class="cta" type="submit">
           Envoyer la demande
         </button>
-
-        <p class="note">
-          Ce formulaire ouvre votre messagerie.  
-          Un envoi sécurisé par API pourra être ajouté.
-        </p>
       </form>
 
       <!-- ===== INFOS ===== -->
@@ -116,7 +111,7 @@ const { t } = Astro.props;
   font-size: clamp(30px, 3.2vw, 42px);
   line-height: 1.08;
   letter-spacing: -0.6px;
-  color: #16161a;
+  color: #ffffff;
 }
 
 /* 🔥 TEXTE DE SECTION — PLUS LISIBLE */
@@ -126,7 +121,7 @@ const { t } = Astro.props;
   font-size: 15px;
   line-height: 1.7;
   font-weight: 500;
-  color: rgba(29,29,31,0.82);
+  color: rgba(255,255,255,0.78);
 }
 
 /* =========================
@@ -142,7 +137,11 @@ const { t } = Astro.props;
    CARD BASE (INTERNAL ACCENT)
 ========================= */
 .card {
-  background: rgba(255,255,255,0.82);
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.94),
+    rgba(245,245,245,0.92)
+  );
   border-radius: 22px;
   padding: 22px;
 
@@ -179,7 +178,7 @@ label {
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
-  color: rgba(29,29,31,0.82);
+  color: rgba(31, 29, 30, 0.88);
 }
 
 input,
@@ -191,10 +190,10 @@ textarea {
   border-radius: 14px;
 
   border: 1px solid rgba(0,0,0,0.08);
-  background: #fff;
+  background: rgba(255,255,255,0.94);
   outline: none;
 
-  color: rgba(29,29,31,0.88);
+  color: rgba(29,29,31,0.92);
 }
 
 textarea {
@@ -273,7 +272,7 @@ textarea:focus {
   font-size: 14px;
   line-height: 1.6;
   font-weight: 500;
-  color: rgba(29,29,31,0.82);
+  color: rgba(29,29,31,0.86);
 }
 
 /* =========================
@@ -286,6 +285,47 @@ textarea:focus {
 
   .row {
     grid-template-columns: 1fr;
+  }
+}
+/* =========================
+   CONTACT — SIDE CARDS (FIX)
+========================= */
+
+/* Cartes infos */
+.card.info {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.94),
+    rgba(245,245,245,0.92)
+  );
+
+  border: 1px solid rgba(150,20,20,0.22);
+
+  box-shadow:
+    0 40px 90px rgba(0,0,0,0.22), /* ancrage sur fond sombre */
+    0 0 0 1px rgba(255,255,255,0.35) inset; /* matière */
+}
+
+/* Titres dans les cartes */
+.card.info .h3 {
+  color: rgba(29,29,31,0.96);
+}
+
+/* Listes */
+.card.info ul {
+  color: rgba(29,29,31,0.88);
+}
+
+.card.info li {
+  margin-bottom: 6px;
+}
+
+@media (hover: hover) {
+  .card.info:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 48px 110px rgba(0,0,0,0.26),
+      0 0 0 1px rgba(255,255,255,0.45) inset;
   }
 }
 </style>

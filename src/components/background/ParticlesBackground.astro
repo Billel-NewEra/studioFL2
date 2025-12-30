@@ -1,0 +1,45 @@
+---
+---
+<div id="particles-bg"></div>
+
+<style>
+#particles-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+</style>
+
+<script is:inline>
+  window.addEventListener("load", () => {
+    tsParticles.load("particles-bg", {
+      fullScreen: { enable: false },
+      fpsLimit: 60,
+      particles: {
+        number: {
+          value: 140,
+          density: { enable: true, area: 900 }
+        },
+        color: {
+          value: ["#2fd4ff", "#1bbbd6", "#0fa3c6"]
+        },
+        opacity: {
+          value: { min: 0.15, max: 0.6 }
+        },
+        size: {
+          value: { min: 1, max: 4 }
+        },
+        move: {
+          enable: true,
+          speed: 0.35,
+          random: true,
+          outModes: { default: "out" }
+        }
+      },
+      detectRetina: true
+    });
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>

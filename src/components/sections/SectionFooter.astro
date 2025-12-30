@@ -1,74 +1,113 @@
 ---
-const { t, lang } = Astro.props;
+const year = new Date().getFullYear();
 ---
 
-<footer class="ft">
-  <div class="container">
-    <div class="top">
-      <div class="brand">
-        <div class="logo">FL</div>
-        <div>
-          <div class="name">Studio FL</div>
-          <div class="tag">{t.footer.tagline}</div>
-        </div>
-      </div>
+<footer class="footer">
+  <!-- SEPARATEUR OPTIQUE -->
+  <div class="footer-sep"></div>
 
-      <div class="cols">
-        {t.footer.cols.map((c) => (
-          <div class="col">
-            <div class="ct">{c.title}</div>
-            <ul>
-              {c.items.map((it) => <li>{it}</li>)}
-            </ul>
-          </div>
-        ))}
+  <div class="footer-inner">
+    <!-- BRAND -->
+    <div class="brand">
+      <div class="logo">FM</div>
+      <div class="brandText">
+        <div class="name">FLEXO MONDE</div>
+        <div class="tag">Impression • Flexographie • Emballage</div>
       </div>
     </div>
 
-    <div class="bottom">
-      <div class="copy">{t.footer.bottom}</div>
-      <div class="links">
-        <a href={`/${lang}/#top`}>↑ Haut</a>
-        <a href={`/${lang}/#contact`}>Contact</a>
+    <!-- INFOS -->
+    <div class="infos">
+      <div class="block">
+        <div class="label">SIÈGE SOCIAL</div>
+        <div class="value">
+          322 Hai El Badr, Badjarah,<br />
+          W. Alger
+        </div>
       </div>
+
+      <div class="block">
+        <div class="label">ATELIER PRODUCTION</div>
+        <div class="value">
+          Hai R’MLI, Ouled Slama Soufla<br />
+          (La Gare)
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="label">TÉLÉPHONES</div>
+        <div class="value">
+          <strong>Alger</strong> : 0560 09 90 42<br />
+          <strong>Ouled Slama</strong> : 0560 09 90 40<br />
+          <strong>Akbou</strong> : 0560 58 33 21
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="label">EMAIL</div>
+        <a class="value link" href="mailto:flexomonde@yahoo.fr">
+          flexomonde@yahoo.fr
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="footer-map">
+    <iframe
+      title="FLEXO MONDE – Localisation"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Studio+FL+Bachdjerah&z=14&output=embed"
+    ></iframe>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    <div class="copy">© {year} FLEXO MONDE</div>
+    <div class="powered">
+      Powered by
+      <a href="https://mobibenz.dz" target="_blank" rel="noopener">
+        MobiBenz
+      </a>
     </div>
   </div>
 </footer>
 
 <style>
 /* =========================
-   FOOTER (NO BG, NO VEIL)
+   FOOTER BASE
 ========================= */
-.ft {
-  position: relative;
-  z-index: 1;
-  padding: 38px 0 46px;
+.footer {
+  margin-top: 72px;
+  padding-bottom: 28px;
 }
 
 /* =========================
-   CONTAINER (INTERNAL MATTER)
+   SEPARATEUR
 ========================= */
-.container {
+.footer-sep {
+  width: min(1180px, calc(100% - 28px));
+  height: 1px;
+  margin: 0 auto 32px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255,255,255,0.18),
+    transparent
+  );
+}
+
+/* =========================
+   INNER
+========================= */
+.footer-inner {
   width: min(1180px, calc(100% - 28px));
   margin: 0 auto;
-  padding: 22px;
-  border-radius: 26px;
 
-  background: rgba(255,255,255,0.80);
-  border: 1px solid rgba(150,20,20,0.16);
-
-  box-shadow:
-    0 28px 70px rgba(0,0,0,0.08),
-    0 0 0 1px rgba(150,20,20,0.04);
-}
-
-/* =========================
-   TOP
-========================= */
-.top {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 48px;
   align-items: start;
 }
 
@@ -82,128 +121,212 @@ const { t, lang } = Astro.props;
 }
 
 .logo {
-  width: 46px;
-  height: 46px;
-  border-radius: 16px;
-
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
   display: grid;
   place-items: center;
 
   font-family: var(--font-title);
   font-weight: 600;
-  font-size: 18px;
+  font-size: 16px;
   color: #fff;
 
-  background: linear-gradient(
-    135deg,
-    rgb(150, 20, 20),
-    rgb(185, 30, 30)
-  );
-
-  box-shadow: 0 18px 40px rgba(150,20,20,0.32);
+  background: linear-gradient(135deg, #2f5fe0, #3f74ff);
 }
 
 .name {
   font-family: var(--font-title);
   font-weight: 600;
   font-size: 17px;
-  line-height: 1.1;
-  color: rgba(29,29,31,0.92);
+  letter-spacing: -0.3px;
+  color: #ffffff;
 }
 
-/* 🔥 tagline plus lisible */
 .tag {
-  margin-top: 3px;
+  margin-top: 2px;
   font-family: var(--font-body);
   font-size: 13px;
-  font-weight: 500;
-  color: rgba(29,29,31,0.72);
+  color: rgba(255,255,255,0.65);
 }
 
 /* =========================
-   COLS
+   INFOS
 ========================= */
-.cols {
+.infos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: 28px 36px;
 }
 
-.col {
-  padding: 14px;
-  border-radius: 20px;
-
-  background: rgba(255,255,255,0.72);
-  border: 1px solid rgba(150,20,20,0.12);
+.block {
+  max-width: 38ch;
 }
 
-.ct {
-  font-family: var(--font-title);
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: -0.2px;
-  color: rgba(29,29,31,0.9);
-}
-
-/* 🔥 items plus présents */
-ul {
-  margin: 10px 0 0;
-  padding-left: 18px;
-
+.label {
   font-family: var(--font-body);
-  font-size: 13.5px;
-  line-height: 1.7;
-  font-weight: 500;
-  color: rgba(29,29,31,0.82);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.48);
 }
 
-li {
-  margin: 6px 0;
+.value {
+  margin-top: 6px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.6;
+  font-weight: 500;
+  color: rgba(255,255,255,0.82);
+}
+
+.value strong {
+  font-weight: 600;
+}
+
+.link {
+  color: rgba(120,160,255,0.95);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   MAP
+========================= */
+.footer-map {
+  width: min(1180px, calc(100% - 28px));
+  margin: 42px auto 0;
+  border-radius: 18px;
+  overflow: hidden;
+  opacity: 0.95;
+}
+
+.footer-map iframe {
+  width: 100%;
+  height: 300px; /* léger confort visuel */
+  border: 0;
 }
 
 /* =========================
    BOTTOM
 ========================= */
-.bottom {
-  margin-top: 16px;
+.footer-bottom {
+  width: min(1180px, calc(100% - 28px));
+  margin: 28px auto 0;
   padding-top: 16px;
-  border-top: 1px solid rgba(0,0,0,0.06);
 
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
+  align-items: center;
+  gap: 16px;
 
-.copy {
   font-family: var(--font-body);
   font-size: 13px;
-  font-weight: 500;
-  color: rgba(29,29,31,0.72);
+  color: rgba(255,255,255,0.6);
 }
 
-.links {
-  display: flex;
-  gap: 14px;
+/* =========================
+   POWERED BY — ANIMATION (FIX)
+========================= */
+.powered {
+  position: relative;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
 }
 
-.links a {
-  font-family: var(--font-body);
+/* lien */
+.powered a {
+  position: relative;
   font-weight: 600;
+  color: rgba(120,160,255,1);
   text-decoration: none;
-  color: rgba(29,29,31,0.78);
+  padding-bottom: 2px;
+
+  animation: poweredGlow 3.2s ease-in-out infinite;
 }
 
-.links a:hover {
-  color: rgba(29,29,31,0.95);
+/* underline animé */
+.powered a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(47,95,224,0.9),
+    transparent
+  );
+
+  opacity: 0;
+  transform: scaleX(0.4);
+  transform-origin: center;
+  animation: poweredLine 3.2s ease-in-out infinite;
+}
+
+/* animation principale */
+@keyframes poweredGlow {
+  0% {
+    opacity: 0.55;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+/* synchro underline */
+@keyframes poweredLine {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+}
+
+/* hover = état fort */
+.powered a:hover {
+  opacity: 1;
 }
 
 /* =========================
    RESPONSIVE
 ========================= */
-@media (max-width: 980px) {
-  .top {
+@media (max-width: 900px) {
+  .footer-inner {
     grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .infos {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-map iframe {
+    height: 220px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
 </style>
